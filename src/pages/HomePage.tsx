@@ -1,9 +1,23 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Disc3, Download, HardDrive, Layers, Trophy, Users } from 'lucide-react';
 import { useI18n } from '../i18n';
 
+type ActivePhone = 'splash' | 'tournament';
+
 export function HomePage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const [activePhone, setActivePhone] = useState<ActivePhone>('splash');
+
+  const splashAlt =
+    locale === 'id'
+      ? 'Layar pembuka aplikasi Apexia di iPhone dengan ikon bola 9 biliar'
+      : 'Apexia app launch screen on iPhone with 9-ball billiard rack emblem';
+
+  const tournamentAlt =
+    locale === 'id'
+      ? 'Tampilan Juara Turnamen & jadwal pertandingan Apexia di iPhone'
+      : 'Apexia Tournament Champion and match schedule screen on iPhone';
 
   return (
     <section className="hero">
@@ -55,13 +69,55 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Center 3D Hero Asset */}
-        <div className="hero-center-art">
-          <img
-            src="/assets/hero-center.png?v=3"
-            alt="Apexia 3D Billiard 9-Ball & Rack"
-            className="hero-center-img"
-          />
+        {/* Center Dual iPhone Hero Showcase */}
+        <div className="hero-center-art hero-phones">
+          <button
+            type="button"
+            className={`hero-phone hero-phone--left ${activePhone === 'splash' ? 'is-front' : 'is-back'}`}
+            onClick={() => setActivePhone('splash')}
+            aria-pressed={activePhone === 'splash'}
+            aria-label={splashAlt}
+          >
+            <span className="hero-phone-float">
+              <picture>
+                <source srcSet="/assets/hero-phone-splash.webp" type="image/webp" />
+                <img
+                  src="/assets/hero-phone-splash.png"
+                  alt={splashAlt}
+                  width={580}
+                  height={1181}
+                  fetchPriority="high"
+                  decoding="async"
+                  draggable={false}
+                  className="hero-phone-img"
+                />
+              </picture>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className={`hero-phone hero-phone--right ${activePhone === 'tournament' ? 'is-front' : 'is-back'}`}
+            onClick={() => setActivePhone('tournament')}
+            aria-pressed={activePhone === 'tournament'}
+            aria-label={tournamentAlt}
+          >
+            <span className="hero-phone-float">
+              <picture>
+                <source srcSet="/assets/hero-phone-tournament.webp" type="image/webp" />
+                <img
+                  src="/assets/hero-phone-tournament.png"
+                  alt={tournamentAlt}
+                  width={580}
+                  height={1181}
+                  fetchPriority="high"
+                  decoding="async"
+                  draggable={false}
+                  className="hero-phone-img"
+                />
+              </picture>
+            </span>
+          </button>
         </div>
 
         {/* Right tilted metric cards (matches reference scale cards) */}
