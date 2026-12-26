@@ -11,8 +11,8 @@ export function HomePage() {
 
   const splashAlt =
     locale === 'id'
-      ? 'Layar pembuka aplikasi Apexia di iPhone dengan ikon bola 9 biliar'
-      : 'Apexia app launch screen on iPhone with 9-ball billiard rack emblem';
+      ? 'Layar pembuka aplikasi turnamen Apexia di iPhone'
+      : 'Apexia tournament app launch screen on iPhone';
 
   const tournamentAlt =
     locale === 'id'
